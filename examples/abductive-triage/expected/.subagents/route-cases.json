@@ -1,0 +1,51 @@
+[
+  {
+    "task": "Change the coordinate mismatch gate",
+    "paths": ["SKILL.md", "THE_METHODOLOGY.md"],
+    "expected_primary": ["methodology"],
+    "expected_overlays": ["evidence-integrity"],
+    "recommended_mode": "inline"
+  },
+  {
+    "task": "Add a fourth phase to multi-session investigations",
+    "paths": ["templates/multi-phase-investigation/"],
+    "expected_primary": ["templates"],
+    "expected_overlays": [],
+    "recommended_mode": "inline"
+  },
+  {
+    "task": "Add a database failure example",
+    "paths": ["examples/"],
+    "expected_primary": ["examples"],
+    "expected_overlays": ["evidence-integrity"],
+    "recommended_mode": "spawn-single"
+  },
+  {
+    "task": "Change evidence labels everywhere",
+    "paths": ["SKILL.md", "templates/", "examples/"],
+    "expected_primary": ["methodology", "templates", "examples"],
+    "expected_overlays": ["evidence-integrity"],
+    "recommended_mode": "spawn-multiple"
+  },
+  {
+    "task": "Verify examples still follow the methodology",
+    "paths": [],
+    "expected_primary": ["templates", "examples"],
+    "expected_overlays": ["evidence-integrity"],
+    "recommended_mode": "spawn-multiple"
+  },
+  {
+    "task": "Align README wording with the SKILL.md entry point (same sentences quoted in both)",
+    "paths": ["README.md", "SKILL.md"],
+    "expected_primary": ["quality", "methodology"],
+    "expected_overlays": [],
+    "recommended_mode": "spawn-multiple"
+  },
+  {
+    "task": "Make the project more approachable",
+    "paths": [],
+    "expected_primary": [],
+    "expected_overlays": [],
+    "recommended_mode": "ask"
+  }
+]

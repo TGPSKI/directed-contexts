@@ -1,0 +1,36 @@
+# Changelog
+
+All notable changes to this project will be documented in this file. The
+format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+
+- `PATTERN.md`: the Directed Contexts pattern specification — vocabulary,
+  invariants, context kinds, router contract, ownership matching, route
+  cases, and instruction-file classification.
+- `SKILL.md`: the `generate-directed-contexts` skill router with operating
+  modes for bootstrap, adopt, recover, audit, and decline.
+- `references/`: phase modules for coordinate check, boundary model,
+  generation, validation, adoption of existing instruction files, and
+  lifecycle maintenance.
+- `scripts/contextctl.go`: stdlib-only Go tool with `scan` (deterministic
+  JSON inventory), `check` (Markdown contract validation), `routes`
+  (route-case evaluation), and `drift` (codebase/context-set divergence).
+- `assets/templates/`: skeletons for the root router, context index, domain
+  context, policy context, and the target-repo lifecycle skill.
+- Golden examples for
+  [abductive-triage](https://github.com/TGPSKI/abductive-triage) (semantic
+  ownership) and
+  [security-context-spec](https://github.com/TGPSKI/security-context-spec)
+  (mixed spec/tooling/workflow ownership), each with pinned inventories and
+  route-case suites.
+- Makefile and GitHub Actions CI running vet, format check, unit tests, and
+  golden-example validation.
+- `LINEAGE.md` documenting [leather](https://github.com/TGPSKI/leather) as
+  the prototype implementation and the mechanisms adopted from
+  directed-workflows, abductive-triage, and security-context-spec.
+- Governance: `OWNERS`, `.github/CODEOWNERS`, and repository rulesets
+  (`main` requires the CI check, signed commits, and no force pushes;
+  release tags are immutable).

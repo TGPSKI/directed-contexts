@@ -1,0 +1,7 @@
+{
+  "repo": "TGPSKI/security-context-spec",
+  "url": "https://github.com/TGPSKI/security-context-spec",
+  "commit": "c69bd61d36cd7e3f0ebc750955a1284c89db7751",
+  "commit_date": "2026-06-13T02:26:45-07:00",
+  "inventory": "generated with `contextctl scan --repo` against this commit"
+}

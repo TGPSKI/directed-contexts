@@ -1,0 +1,58 @@
+[
+  {
+    "task": "Add a new security property enum",
+    "paths": ["spec/", "schema/", "tools/", "skills/"],
+    "expected_primary": ["spec", "schema", "validator", "generator"],
+    "expected_overlays": ["security-semantics"],
+    "recommended_mode": "spawn-multiple"
+  },
+  {
+    "task": "Detect another Kubernetes security signal in the scanner",
+    "paths": ["skills/generate-security-context/scripts/scan.go"],
+    "expected_primary": ["generator"],
+    "expected_overlays": ["security-semantics"],
+    "recommended_mode": "inline"
+  },
+  {
+    "task": "Change accepted-risk expiration rules",
+    "paths": ["spec/", "tools/", "skills/"],
+    "expected_primary": ["spec", "validator", "generator"],
+    "expected_overlays": ["security-semantics"],
+    "recommended_mode": "spawn-multiple"
+  },
+  {
+    "task": "Add a new example file",
+    "paths": ["examples/"],
+    "expected_primary": ["schema"],
+    "expected_overlays": [],
+    "recommended_mode": "inline"
+  },
+  {
+    "task": "Verify scanner directives cannot silently suppress results",
+    "paths": [],
+    "expected_primary": ["spec", "validator"],
+    "expected_overlays": ["security-semantics"],
+    "recommended_mode": "spawn-multiple"
+  },
+  {
+    "task": "Cut a release for the next spec version",
+    "paths": ["CHANGELOG.md", "Makefile"],
+    "expected_primary": ["governance"],
+    "expected_overlays": [],
+    "recommended_mode": "inline"
+  },
+  {
+    "task": "Document the validate Makefile target in CONTRIBUTING (Makefile is governance's file; validator context reviews wording)",
+    "paths": ["Makefile", "CONTRIBUTING.md"],
+    "expected_primary": ["governance"],
+    "expected_overlays": [],
+    "recommended_mode": "inline"
+  },
+  {
+    "task": "Improve the spec's adoption story",
+    "paths": [],
+    "expected_primary": [],
+    "expected_overlays": [],
+    "recommended_mode": "ask"
+  }
+]
