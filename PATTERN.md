@@ -205,7 +205,7 @@ The pattern coexists with other instruction surfaces. Classification rules:
 | Root `AGENTS.md` with routing table    | Context Router                                        |
 | `.subagents/AGENTS-*.md`               | Directed context (kind per frontmatter)               |
 | `.agents/skills/*/SKILL.md`            | Skill — a *process*, not a territory                  |
-| `.claude/agents/*.md`, `.github/agents/*` | Native persona — runtime-specific agent definition |
+| `.claude/agents/*.md`, `.github/agents/*`, `.opencode/agents/*.md` | Native persona — runtime-specific agent definition |
 | Nested `AGENTS.md` in a subdirectory   | Hierarchical scope — candidate for adoption as a context |
 | `CLAUDE.md`, `CODEX.md`                | Harness-specific alias — should defer to `AGENTS.md`  |
 
@@ -213,6 +213,10 @@ A **persona** configures *who the agent is* for a runtime. A **directed
 context** describes *what part of the repo it is working in*. A **skill**
 describes *how to perform a process*. A native persona may load a directed
 context; a directed context never depends on a persona existing.
+
+Three reference personas that consume a context set — route, execute, audit —
+are in [personas/](personas/). They are illustrations, not contract: nothing in
+this specification requires them, and `contextctl` does not read them.
 
 ## Relationship to nested `AGENTS.md`
 

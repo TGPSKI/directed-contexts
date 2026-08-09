@@ -85,6 +85,7 @@ candidates.
 | [references/](references/) | Phase modules: coordinate check, boundary model, generate, validate, adoption, lifecycle |
 | [scripts/contextctl.go](scripts/contextctl.go) | Stdlib-only Go tool: `scan`, `check`, `routes`, `drift` |
 | [assets/templates/](assets/templates/) | Skeletons for the router, domain/policy contexts, index, lifecycle skill, and issue template |
+| [personas/](personas/) | Reference personas that consume a context set: route, execute, audit |
 | [examples/abductive-triage/](examples/abductive-triage/) | Golden example: semantic ownership in an all-Markdown repo |
 | [examples/security-context-spec/](examples/security-context-spec/) | Golden example: mixed spec/tooling/workflow ownership |
 

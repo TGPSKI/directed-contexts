@@ -38,4 +38,5 @@ elsewhere.
 | `references/` | Phase modules the skill loads |
 | `scripts/` | `contextctl` tool and tests |
 | `assets/templates/` | Generation skeletons (placeholders in `{braces}`) |
+| `personas/` | Reference runtime personas (opencode); illustrations, not contract |
 | `examples/` | Golden context sets with pinned inventories |

@@ -22,7 +22,7 @@ Use the classification table from `PATTERN.md`:
 | Root `AGENTS.md`, monolithic                | Split candidate     | Steps 2–4 below                             |
 | Nested `AGENTS.md` in subdirectories        | Hierarchical scope  | Step 5 below                                |
 | `CLAUDE.md` / `CODEX.md`                    | Harness alias       | Keep as thin pointer to `AGENTS.md`; move unique content into the split |
-| `.claude/agents/*`, `.github/agents/*`      | Native persona      | Preserve untouched; personas are not ownership contexts |
+| `.claude/agents/*`, `.github/agents/*`, `.opencode/agents/*` | Native persona | Preserve untouched; personas are not ownership contexts |
 | `.agents/skills/*/SKILL.md`                 | Skill (process)     | Preserve untouched; reference from contexts where relevant |
 | `CODEOWNERS`                                | Declared ownership  | Evidence for Phase 2, not an instruction file |
 
@@ -80,6 +80,10 @@ adoption:
   into a directed context and have the persona reference it.
 - Note in the router which personas exist, so agents don't confuse spawning a
   persona with loading a context.
+
+A repository that wants personas built around the context set rather than
+around its own domains can start from the reference designs in `personas/`:
+a router, a single-context executor, and a read-only auditor.
 
 ## PR shape
 

@@ -291,7 +291,8 @@ func scanInstructionSurfaces(root string, inv *Inventory) {
 		switch {
 		case strings.HasPrefix(f, ".subagents/"):
 			ins.Subagents = append(ins.Subagents, f)
-		case strings.HasPrefix(f, ".claude/agents/") || strings.HasPrefix(f, ".github/agents/"):
+		case strings.HasPrefix(f, ".claude/agents/") || strings.HasPrefix(f, ".github/agents/") ||
+			strings.HasPrefix(f, ".opencode/agents/"):
 			ins.NativeAgents = append(ins.NativeAgents, f)
 		case base == "SKILL.md":
 			ins.Skills = append(ins.Skills, f)
