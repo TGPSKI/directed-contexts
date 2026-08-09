@@ -1,7 +1,5 @@
 # Contributing
 
-Thanks for your interest in Directed Contexts.
-
 ## Ground rules
 
 - **The pattern is the product.** `PATTERN.md` is canonical. Changes to the
@@ -44,6 +42,7 @@ A new golden example needs:
 
 ## Reporting issues
 
-Use GitHub issues. For validation bugs, include the offending Markdown and
-the `contextctl` output. For boundary-modeling discussion, a route case that
-routes wrongly is worth a thousand words.
+Use GitHub issues; `agent-work-item` is the template for agent-consumable
+work. For validation bugs, include the offending Markdown and the `contextctl`
+output. For boundary-modeling discussion, include a route case that routes
+wrongly.

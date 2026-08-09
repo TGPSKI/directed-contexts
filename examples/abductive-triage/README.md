@@ -24,7 +24,11 @@ skill, not by any domain.
 
 - `source.json` — pinned source commit metadata
 - `inventory.json` — deterministic `contextctl scan` snapshot at that commit
-- `expected/` — the complete generated context set
+- `expected/` — the complete generated context set, issue template included
+
+The issue template's Context line is `AGENTS.md`, not the source repo's
+pre-generation primary surface (`SKILL.md`): the router this run generates
+outranks it. See `references/phase-03-generate.md`, Step 7.
 
 ## Validate
 

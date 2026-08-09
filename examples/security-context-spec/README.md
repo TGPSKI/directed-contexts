@@ -26,7 +26,7 @@ keep new files inside automatically owned.
 
 - `source.json` — pinned source commit metadata
 - `inventory.json` — deterministic `contextctl scan` snapshot at that commit
-- `expected/` — the complete generated context set
+- `expected/` — the complete generated context set, issue template included
 
 ## Validate
 

@@ -1,7 +1,7 @@
 ---
 name: phase-02-boundary-model
 description: "Construct candidate ownership domains from weighted evidence, resolve ambiguous boundaries with competing hypotheses, and produce a confirmed boundary table."
-parent: generate-directed-contexts
+parent: directed-contexts
 metadata:
   author: TGPSKI
   version: "0.1"
@@ -90,6 +90,18 @@ Rules the table must satisfy:
   frontmatter `description`).
 - Every source path from Phase 1 is either owned or deliberately left
   unowned with a stated reason.
+
+Present the file set the table implies alongside it, so the user sees every
+path Phase 3 will write before confirming:
+
+| File                                          | What it is                              |
+| --------------------------------------------- | --------------------------------------- |
+| `AGENTS.md`                                   | Router; replaces or absorbs any existing root file |
+| `.subagents/README.md`                        | Context index                           |
+| `.subagents/AGENTS-{DOMAIN}.md`               | One per row of the table above          |
+| `.subagents/route-cases.json`                 | Route fixtures                          |
+| `.agents/skills/maintain-directed-contexts/SKILL.md` | Lifecycle skill, if accepted     |
+| `.github/ISSUE_TEMPLATE/agent-work-item.md`   | Issue template, unless the repo is not on GitHub |
 
 ## Step 5: Confirm
 

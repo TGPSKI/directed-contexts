@@ -365,6 +365,61 @@ func TestScanConflictingInstructions(t *testing.T) {
 	if !reflect.DeepEqual(ins.NestedAgentsMD, []string{"pkg/AGENTS.md"}) {
 		t.Fatalf("nested: %v", ins.NestedAgentsMD)
 	}
+	if ins.PrimarySurface != "AGENTS.md" {
+		t.Fatalf("primary surface: %q", ins.PrimarySurface)
+	}
+}
+
+func TestScanPrimarySurface(t *testing.T) {
+	cases := []struct {
+		name  string
+		files map[string]string
+		want  string
+	}{
+		{
+			name:  "no instruction surface",
+			files: map[string]string{"go.mod": "module example.com/none\n"},
+			want:  "",
+		},
+		{
+			name:  "harness alias only",
+			files: map[string]string{"CLAUDE.md": "# Rules\n", "docs/CLAUDE.md": "# Local\n"},
+			want:  "CLAUDE.md",
+		},
+		{
+			name:  "skill repository",
+			files: map[string]string{"SKILL.md": "# Skill\n", "AGENTS.md": "# Rules\n"},
+			want:  "SKILL.md",
+		},
+		{
+			name:  "nested skills do not count",
+			files: map[string]string{"skills/gen/SKILL.md": "# Skill\n", "AGENTS.md": "# Rules\n"},
+			want:  "AGENTS.md",
+		},
+		{
+			name: "router wins over root skill",
+			files: map[string]string{
+				"SKILL.md":  "# Skill\n",
+				"AGENTS.md": "| You're working on… | Load this context | Owns |\n",
+			},
+			want: "AGENTS.md",
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			root := t.TempDir()
+			for rel, body := range tc.files {
+				writeFile(t, root, rel, body)
+			}
+			inv, err := scanRepo(root)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := inv.Instructions.PrimarySurface; got != tc.want {
+				t.Fatalf("primary surface: got %q, want %q", got, tc.want)
+			}
+		})
+	}
 }
 
 func TestScanSymlinkEscape(t *testing.T) {

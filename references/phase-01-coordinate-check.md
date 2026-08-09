@@ -1,7 +1,7 @@
 ---
 name: phase-01-coordinate-check
 description: "Verify the repository's coordinate system — root, package layout, source classification, instruction surfaces — before any boundary modeling."
-parent: generate-directed-contexts
+parent: directed-contexts
 metadata:
   author: TGPSKI
   version: "0.1"
@@ -32,7 +32,9 @@ The scan establishes, without asking the user:
   `pyproject.toml`, `Cargo.toml`, `pom.xml`, `Makefile`, …);
 - languages and manifests;
 - source versus generated/vendor/build trees;
-- existing `AGENTS.md`, `CLAUDE.md`, `CODEX.md`, skills, and native agents;
+- existing `AGENTS.md`, `CLAUDE.md`, `CODEX.md`, skills, and native agents,
+  and which of them is the repository's primary instruction surface
+  (`instruction_surfaces.primary_surface`);
 - CODEOWNERS and ownership documentation;
 - entry points, binaries, APIs, and deployment units;
 - build, test, lint, and validation commands (from Makefile targets and
@@ -95,6 +97,7 @@ A short coordinate summary the user confirms, carried forward to Phase 2:
 - Package roots: {list}
 - Source trees: {list} | Generated: {list} | Vendored: {list}
 - Instruction surfaces: {list, with router/context/skill/persona classification}
+- Primary instruction surface: {path, or "none"}
 - Declared ownership: {CODEOWNERS summary or "none"}
 - Build/test commands: {list}
 - Unresolved questions: {none, or the questions asked above}

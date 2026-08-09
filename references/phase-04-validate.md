@@ -1,7 +1,7 @@
 ---
 name: phase-04-validate
 description: "Run mechanical validation and route-case validation over a generated context set; fix findings before the PR checkpoint."
-parent: generate-directed-contexts
+parent: directed-contexts
 metadata:
   author: TGPSKI
   version: "0.1"
@@ -44,6 +44,19 @@ go run scripts/contextctl.go check --repo /path/to/target/repo
 | Structural finding           | Fix the generated file; re-run                     |
 | Ownership overlap            | Return to the Phase 2 table — the model is wrong, not the file |
 | Path doesn't exist           | Codebase wins: fix the glob or drop the claim      |
+
+`check` does not read `.github/`. Verify the Phase 3 Step 7 template by hand:
+
+```bash
+cat .github/ISSUE_TEMPLATE/agent-work-item.md
+```
+
+| Status                                              | Action                                              |
+| ----------------------------------------------------- | --------------------------------------------------- |
+| Context bullet is `AGENTS.md`, and the router exists | Continue                                            |
+| Context bullet names a file that does not exist     | Fix it; a template pointing at nothing sends agents nowhere |
+| Context bullet is not the router                    | Correct unless this set has no router — then it must be the Phase 1 `primary_surface` |
+| File missing and the repo is on GitHub              | Phase 3 skipped Step 7; generate it                 |
 
 ## Step 2: Route validation
 

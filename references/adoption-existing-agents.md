@@ -1,7 +1,7 @@
 ---
 name: adoption-existing-agents
 description: "Rules for adopting a repository that already has instruction files: monolithic AGENTS.md, nested AGENTS.md hierarchies, CLAUDE.md aliases, native personas, and skills."
-parent: generate-directed-contexts
+parent: directed-contexts
 metadata:
   author: TGPSKI
   version: "0.1"

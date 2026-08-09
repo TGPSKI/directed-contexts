@@ -94,6 +94,7 @@ type PackageRoot struct {
 }
 
 type Instructions struct {
+	PrimarySurface  string   `json:"primary_surface"`
 	RootAgentsMD    bool     `json:"root_agents_md"`
 	HasRoutingTable bool     `json:"has_routing_table"`
 	NestedAgentsMD  []string `json:"nested_agents_md"`
@@ -301,6 +302,31 @@ func scanInstructionSurfaces(root string, inv *Inventory) {
 	sort.Strings(ins.Subagents)
 	sort.Strings(ins.NativeAgents)
 	sort.Strings(ins.Skills)
+	ins.PrimarySurface = primaryInstructionSurface(ins)
+}
+
+// primaryInstructionSurface names the root file an agent should read first, by
+// precedence: the Context Router, then a root SKILL.md (skill repositories),
+// then a router-less root AGENTS.md, then the first root harness alias. Empty
+// when the repository has no root instruction surface.
+func primaryInstructionSurface(ins *Instructions) string {
+	if ins.RootAgentsMD && ins.HasRoutingTable {
+		return "AGENTS.md"
+	}
+	for _, s := range ins.Skills {
+		if s == "SKILL.md" {
+			return "SKILL.md"
+		}
+	}
+	if ins.RootAgentsMD {
+		return "AGENTS.md"
+	}
+	for _, a := range ins.HarnessAliases {
+		if !strings.Contains(a, "/") {
+			return a
+		}
+	}
+	return ""
 }
 
 func scanCodeowners(root string, inv *Inventory) {
