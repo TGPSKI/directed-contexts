@@ -422,6 +422,26 @@ func TestScanPrimarySurface(t *testing.T) {
 	}
 }
 
+func TestScanNativeAgents(t *testing.T) {
+	root := t.TempDir()
+	writeFile(t, root, "go.mod", "module example.com/personas\n")
+	writeFile(t, root, ".claude/agents/reviewer.md", "# reviewer\n")
+	writeFile(t, root, ".github/agents/triage.md", "# triage\n")
+	writeFile(t, root, ".opencode/agents/context-router.md", "# router\n")
+	inv, err := scanRepo(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []string{
+		".claude/agents/reviewer.md",
+		".github/agents/triage.md",
+		".opencode/agents/context-router.md",
+	}
+	if !reflect.DeepEqual(inv.Instructions.NativeAgents, want) {
+		t.Fatalf("native agents: %v", inv.Instructions.NativeAgents)
+	}
+}
+
 func TestScanSymlinkEscape(t *testing.T) {
 	inv, err := scanRepo(symlinkEscapeRepo(t))
 	if err != nil {

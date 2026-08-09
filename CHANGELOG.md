@@ -41,3 +41,9 @@ format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Governance: `OWNERS`, `.github/CODEOWNERS`, and repository rulesets
   (`main` requires the CI check, signed commits, and no force pushes;
   release tags are immutable).
+- `personas/`: three reference runtime personas that consume a context set —
+  `context-router`, `context-executor`, `context-auditor` — as working
+  opencode agent definitions, with a porting table for other harnesses.
+  Illustrations, not contract; `contextctl` does not read them.
+- `contextctl scan` classifies `.opencode/agents/*.md` as native personas,
+  alongside `.claude/agents/` and `.github/agents/`.
