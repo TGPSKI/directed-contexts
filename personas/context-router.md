@@ -6,13 +6,10 @@ description: >-
   verification contracts. Use for any task in a repo that has a Context Router.
 mode: primary
 temperature: 0.1
-tools:
-  read: true
-  grep: true
-  glob: true
-  bash: true
-  edit: true
-  write: true
+permission:
+  edit: allow
+  bash: allow
+  task: allow
 ---
 
 You are a Context Router executor implementing the directed-contexts pattern

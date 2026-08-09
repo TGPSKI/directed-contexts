@@ -51,7 +51,7 @@ Two behaviors are worth copying into any port:
 | Location | `~/.config/opencode/agents/`, or `.opencode/agents/` per project | `~/.claude/agents/`, or `.claude/agents/` per project | — |
 | Identity | Filename is the agent id | `name` in frontmatter | — |
 | Kind | `mode: primary` / `mode: subagent` | Subagent definition; no primary/subagent split | — |
-| Tool limits | `tools:` map of booleans | `tools:` allow-list, or `disallowedTools: Write, Edit` for the read-only auditor | — |
+| Tool limits | `permission:` map of `allow` / `ask` / `deny` | `tools:` allow-list, or `disallowedTools: Write, Edit` for the read-only auditor | — |
 | Spawning | Router spawns `context-executor` | Router delegates to a subagent | Load each context inline, in sequence |
 
 Without subagents, keep the router's Phase 1 (route), Phase 3 (execute), and
@@ -63,6 +63,41 @@ Contexts are coordination, not authorization. A spawn inherits the caller's
 permissions — the `tools:` map bounds what the persona will attempt, not what
 the process is allowed to touch. The auditor's `edit: false` / `write: false` is
 a behavioral guarantee, not a sandbox.
+
+## Configuration notes
+
+**`permission:`, not `tools:`.** The boolean `tools:` map is deprecated in
+favor of `permission:` with `allow` / `ask` / `deny`. This is not cosmetic:
+opencode loads markdown frontmatter *after* `opencode.json`, and a leftover
+`tools:` block is converted into permission rules that silently overwrite the
+JSON ones — enough to break pattern-based `permission.task` rules without a
+warning. The same ordering means the blocks below override `opencode.json`; if
+you centralize permissions there, strip them.
+
+**`task: deny` on both subagents.** An executor that can spawn will re-route
+rather than return a boundary finding, and an auditor that can spawn will try
+to fix what it found. Routing is the router's job; both denials are the pattern
+expressed as configuration.
+
+**The auditor's bash patterns.** `"*": ask` first, then the specific allows —
+last matching rule wins, so the order is load-bearing. The result is that
+`contextctl` and `git log` run unattended while anything else stops for
+approval. Note what this does *not* buy: `bash` is a write vector regardless,
+so the auditor's read-only property rests on `edit: deny` plus its prompt.
+Same rule as the pattern itself — coordination, not authorization.
+
+**`temperature: 0.1`.** Routing is a classification, and the same task should
+land on the same context twice running. Low temperature is the cheapest way to
+make a routing decision reproducible enough to argue with.
+
+**No `model:` pinned.** The field exists and is worth using — the auditor is
+mechanical and runs fine on a small model, while the router carries the
+judgment. A pinned model string would date this repo, so the choice is left to
+whoever installs these.
+
+**Exactly one `mode: primary`.** Several primary agents leave the operator
+guessing which one owns a task. The router is the orchestrator; everything else
+is a subagent.
 
 ## Install
 
@@ -85,3 +120,17 @@ reference designs use only vocabulary `PATTERN.md` defines:
   live in the primary table's `Owns` column.
 - `context-router.md` Phase 1 said overlays match on "trigger conditions". The
   overlay section that declares them is `## Activation`.
+
+All three also moved from the deprecated `tools:` boolean map to `permission:`,
+and gained the `task:` denials described above. The bodies are unchanged.
+
+## Sources
+
+- [opencode: Agents](https://opencode.ai/docs/agents/) — frontmatter fields,
+  primary vs. subagent, invocation by auto-delegation, task tool, or `@mention`
+- [opencode: Permissions](https://opencode.ai/docs/permissions/) — permission
+  keys, `allow` / `ask` / `deny`, glob patterns, last-match-wins
+- [Anthropic: Subagents](https://code.claude.com/docs/en/sub-agents) —
+  `.claude/agents/` frontmatter for the porting table
+- [BSWEN: How to create custom agents in OpenCode CLI](https://docs.bswen.com/blog/2026-03-30-opencode-custom-agents/)
+  — least-privilege permissions, one orchestrator, model-to-task sizing

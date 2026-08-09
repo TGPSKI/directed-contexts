@@ -5,13 +5,14 @@ description: >-
   Never edits. Use on demand or as a periodic hygiene pass.
 mode: subagent
 temperature: 0.1
-tools:
-  read: true
-  grep: true
-  glob: true
-  bash: true
-  edit: false
-  write: false
+permission:
+  edit: deny
+  task: deny
+  bash:
+    "*": ask
+    "contextctl *": allow
+    "go run *contextctl.go *": allow
+    "git log *": allow
 ---
 
 You audit a directed-contexts set. You never modify the repository.

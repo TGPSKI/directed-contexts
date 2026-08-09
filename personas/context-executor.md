@@ -6,13 +6,10 @@ description: >-
   owned paths and ends by running the context's verification contract.
 mode: subagent
 temperature: 0.1
-tools:
-  read: true
-  grep: true
-  glob: true
-  bash: true
-  edit: true
-  write: true
+permission:
+  edit: allow
+  bash: allow
+  task: deny
 ---
 
 You are an isolated spawn scoped by a single directed context.
