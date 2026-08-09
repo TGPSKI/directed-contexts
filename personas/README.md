@@ -60,9 +60,9 @@ verification contract are the parts that carry the pattern; isolation is an
 optimization the runtime either offers or does not.
 
 Contexts are coordination, not authorization. A spawn inherits the caller's
-permissions — the `tools:` map bounds what the persona will attempt, not what
-the process is allowed to touch. The auditor's `edit: false` / `write: false` is
-a behavioral guarantee, not a sandbox.
+permissions, and the `permission:` block bounds what the persona will attempt,
+not what the process is allowed to touch. The auditor's `edit: deny` is a
+behavioral guarantee, not a sandbox.
 
 ## Configuration notes
 
