@@ -9,7 +9,7 @@ permission:
   edit: deny
   task: deny
   bash:
-    "*": ask
+    "*": deny
     "contextctl *": allow
     "go run *contextctl.go *": allow
     "git log *": allow
