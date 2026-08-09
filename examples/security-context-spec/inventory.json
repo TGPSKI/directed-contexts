@@ -25,6 +25,7 @@
     "tools/validate"
   ],
   "instruction_surfaces": {
+    "primary_surface": "AGENTS.md",
     "root_agents_md": true,
     "has_routing_table": false,
     "nested_agents_md": [],

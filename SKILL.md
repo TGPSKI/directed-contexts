@@ -1,5 +1,5 @@
 ---
-name: generate-directed-contexts
+name: directed-contexts
 description: "Generate bounded codebase ownership contexts that agents can load inline or spawn in isolation. Analyzes a repository, proposes ownership boundaries, and produces a root AGENTS.md router plus .subagents/ context modules with executable validation. Use when asked to create directed contexts, split a large AGENTS.md, set up subagent contexts, add an agent routing table, or audit an existing context set."
 license: GPL-3.0
 compatibility: "Requires Go toolchain (1.22+) for the contextctl scan/check/routes/drift tool."
@@ -69,7 +69,7 @@ Inspect the scan output's `instruction_surfaces` to select an operating mode.
 | Router and contexts exist                           | **Audit** — run `contextctl check` + `drift`, then `references/lifecycle.md` |
 | Native `.claude/agents/` or `.github/agents/` exist | Preserve them; classify personas vs. ownership contexts per `PATTERN.md`, then continue detected mode |
 | Nested `AGENTS.md` files exist                      | Decide retain-vs-consolidate per `references/adoption-existing-agents.md`, then continue |
-| Repository too small for meaningful partitioning    | **Decline** — recommend one concise `AGENTS.md`; do not manufacture contexts |
+| Repository too small for meaningful partitioning    | **Decline** — recommend one concise `AGENTS.md`; do not manufacture contexts. The Phase 3 Step 7 issue template still applies |
 
 **Too small** means any two of: fewer than ~30 source files, one package root,
 one entry point, one audience. Say so plainly and stop.
@@ -91,8 +91,8 @@ one entry point, one audience. Say so plainly and stop.
 | ----- | ---------------------------------------- | -------------------------------------------------- | ------------------------ |
 | 1     | `references/phase-01-coordinate-check.md` | Verify repo coordinates before modeling anything   | Nothing                  |
 | 2     | `references/phase-02-boundary-model.md`   | Propose ownership boundaries with weighted evidence | Proposal table only      |
-| 3     | `references/phase-03-generate.md`         | Generate contexts, index, router, lifecycle skill  | The context set          |
-| 4     | `references/phase-04-validate.md`         | Mechanical checks and route-case validation        | Route-case fixtures      |
+| 3     | `references/phase-03-generate.md`         | Generate contexts, index, router, lifecycle skill, route cases, issue template | The context set |
+| 4     | `references/phase-04-validate.md`         | Mechanical checks and route-case validation        | Nothing                  |
 | —     | `references/adoption-existing-agents.md`  | Rules for existing AGENTS.md / nested files / personas | —                    |
 | —     | `references/lifecycle.md`                 | Audit, drift, split/merge maintenance loop         | —                        |
 
@@ -108,7 +108,7 @@ Each phase inherits from its predecessors — never re-ask for these:
 | --------------------------- | -------------- |
 | Repo root and package roots | Phase 1        |
 | Source vs. generated/vendor classification | Phase 1 |
-| Instruction-surface inventory | Phase 1      |
+| Instruction-surface inventory, including the primary surface | Phase 1 |
 | Confirmed boundary table    | Phase 2        |
 | Context names and owned paths | Phase 2      |
 | Generated file list         | Phase 3        |
@@ -122,6 +122,7 @@ Each phase inherits from its predecessors — never re-ask for these:
 | `assets/templates/domain-context.md`         | Primary domain context skeleton       |
 | `assets/templates/policy-context.md`         | Policy overlay skeleton               |
 | `assets/templates/maintain-directed-contexts/SKILL.md` | Lifecycle skill for the target repo |
+| `assets/templates/agent-work-item.md`        | Target-repo issue template            |
 
 After generation, always run:
 

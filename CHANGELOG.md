@@ -10,7 +10,7 @@ format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `PATTERN.md`: the Directed Contexts pattern specification — vocabulary,
   invariants, context kinds, router contract, ownership matching, route
   cases, and instruction-file classification.
-- `SKILL.md`: the `generate-directed-contexts` skill router with operating
+- `SKILL.md`: the `directed-contexts` skill router with operating
   modes for bootstrap, adopt, recover, audit, and decline.
 - `references/`: phase modules for coordinate check, boundary model,
   generation, validation, adoption of existing instruction files, and
@@ -18,8 +18,15 @@ format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `scripts/contextctl.go`: stdlib-only Go tool with `scan` (deterministic
   JSON inventory), `check` (Markdown contract validation), `routes`
   (route-case evaluation), and `drift` (codebase/context-set divergence).
+  `scan` reports `instruction_surfaces.primary_surface` — the root file an
+  agent reads first, resolved by precedence: Context Router, root `SKILL.md`,
+  root `AGENTS.md`, root harness alias.
 - `assets/templates/`: skeletons for the root router, context index, domain
-  context, policy context, and the target-repo lifecycle skill.
+  context, policy context, the target-repo lifecycle skill, and the agent
+  work-item issue template.
+- `.github/ISSUE_TEMPLATE/agent-work-item.md`, and Phase 3 Step 7 generating
+  the same template for target repos with the Context line resolved from the
+  scan.
 - Golden examples for
   [abductive-triage](https://github.com/TGPSKI/abductive-triage) (semantic
   ownership) and

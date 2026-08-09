@@ -1,7 +1,7 @@
 ---
 name: lifecycle
 description: "Audit and maintenance loop for an existing context set: drift detection, split/merge decisions, review-date hygiene."
-parent: generate-directed-contexts
+parent: directed-contexts
 metadata:
   author: TGPSKI
   version: "0.1"
@@ -40,6 +40,7 @@ go run scripts/contextctl.go drift --repo /path/to/target/repo
 | Stale review date                | Re-read the guide against the code; fix or confirm, then re-date |
 | Verification command missing     | Replace with a command that exists; never leave aspirational commands |
 | New entry point / trust surface  | Check whether an overlay's activation table covers it         |
+| Issue-template Context line points at a moved or deleted file | Repoint it at the current primary instruction surface |
 | Context above split threshold    | Step 3                                                        |
 | Context below merge threshold    | Step 4                                                        |
 

@@ -1,7 +1,7 @@
 ---
 name: phase-03-generate
-description: "Generate the directed context files, index, root router, optional lifecycle skill, and route-case fixtures from the confirmed boundary table."
-parent: generate-directed-contexts
+description: "Generate the directed context files, index, root router, optional lifecycle skill, route-case fixtures, and agent work-item issue template from the confirmed boundary table."
+parent: directed-contexts
 metadata:
   author: TGPSKI
   version: "0.1"
@@ -16,7 +16,7 @@ existing instructions (see `references/adoption-existing-agents.md`).
 
 **Carry forward from prior phases**: confirmed boundary table, context names,
 kinds, boundary definitions, owned path globs, adjacencies, build/test
-commands, source classification.
+commands, source classification, primary instruction surface.
 
 ## Generation order
 
@@ -28,11 +28,12 @@ speculative files:
 3. Root `AGENTS.md` routing table
 4. Optional lifecycle skill (`.agents/skills/maintain-directed-contexts/`)
 5. Route-case fixtures (`.subagents/route-cases.json`)
+6. Agent work-item issue template (`.github/ISSUE_TEMPLATE/agent-work-item.md`)
 
 ## Step 1: Domain contexts
 
-Use `assets/templates/domain-context.md` as the skeleton. Every primary
-context contains, in order:
+**Generate** from `assets/templates/domain-context.md` as the skeleton. Every
+primary context contains, in order:
 
 1. Frontmatter: `name`, `kind: domain`, `description` (the one-sentence
    boundary definition)
@@ -63,8 +64,8 @@ Content rules:
 
 ## Step 2: Policy contexts
 
-Use `assets/templates/policy-context.md`. Policy contexts replace owned paths
-with:
+**Generate** from `assets/templates/policy-context.md`. Policy contexts replace
+owned paths with:
 
 - `## Policy surface` — what the overlay governs
 - `## Affected contexts` — links to the primary contexts it applies to
@@ -77,13 +78,15 @@ semantic ownership. An overlay never claims exclusive paths.
 
 ## Step 3: Index
 
-Use `assets/templates/subagents-README.md`. One row per context: name, kind,
-one-sentence description, link. The index and the router must agree exactly.
+**Generate** from `assets/templates/subagents-README.md`. One row per context:
+name, kind, one-sentence description, link. The index and the router must agree
+exactly.
 
 ## Step 4: Root router
 
-Use `assets/templates/AGENTS.md`. The router keeps universal rules and a thin
-routing surface — it never authors domain content itself. It must contain:
+**Generate** from `assets/templates/AGENTS.md`. The router keeps universal rules
+and a thin routing surface — it never authors domain content itself. It must
+contain:
 
 1. The six-step routing procedure (verbatim from `PATTERN.md`)
 2. Universal rules (build hygiene, commit conventions — whatever genuinely
@@ -113,7 +116,7 @@ placeholders (repo name, context list, drift thresholds).
 
 ## Step 6: Route-case fixtures
 
-Write `.subagents/route-cases.json`: an array of route cases (format in
+**Generate** `.subagents/route-cases.json`: an array of route cases (format in
 `PATTERN.md`). Cover at minimum:
 
 - one narrow single-context case per primary context;
@@ -123,6 +126,40 @@ Write `.subagents/route-cases.json`: an array of route cases (format in
 - one ambiguous task (`recommended_mode: "ask"`);
 - one same-file collision case (one writer, others review);
 - one inline-versus-spawn contrast pair.
+
+## Step 7: Agent work-item issue template
+
+The template gives every issue opened against the repo an entry point: the
+instruction file an agent reads before touching anything.
+
+**Inspect** the Phase 1 scan's `instruction_surfaces.primary_surface`. The
+scanner resolves it by precedence: the root Context Router, then a root
+`SKILL.md` (skill repositories), then a router-less root `AGENTS.md`, then the
+first root harness alias. Resolve the Context line against the repository as
+it will stand **after** this run — a router the run generates outranks
+whatever the scan found.
+
+| Status                                                    | Context line       |
+| ---------------------------------------------------------- | ------------------ |
+| This run generates the router (bootstrap, adopt, recover)  | `AGENTS.md`        |
+| No router results (decline mode); `primary_surface` set    | `primary_surface`  |
+| No router and no `primary_surface`                         | `AGENTS.md`        |
+
+**Generate** `.github/ISSUE_TEMPLATE/agent-work-item.md` from
+`assets/templates/agent-work-item.md`, substituting
+`{PRIMARY_INSTRUCTION_SURFACE}`. The body stays a skeleton: one Context bullet,
+one unchecked Work box. Do not pre-fill task text, and do not add sections the
+repository has no process for.
+
+The template is generator output, not part of the validated contract in
+`PATTERN.md` — `contextctl check` never reads `.github/`.
+
+| Status                                          | Action                                              |
+| ----------------------------------------------- | --------------------------------------------------- |
+| No `.github/ISSUE_TEMPLATE/` directory          | Create it with this one template                    |
+| Templates exist, none named `agent-work-item.md`| Add this one alongside them                         |
+| `agent-work-item.md` exists                     | Show the diff; replace only on user confirmation    |
+| Repository is not on GitHub                     | Skip; note the skip in the PR checkpoint            |
 
 ## PR Checkpoint
 
@@ -134,6 +171,7 @@ Write `.subagents/route-cases.json`: an array of route cases (format in
 - `.subagents/AGENTS-{...}.md` (every generated context)
 - `.subagents/route-cases.json`
 - `.agents/skills/maintain-directed-contexts/SKILL.md` (if accepted)
+- `.github/ISSUE_TEMPLATE/agent-work-item.md` (unless skipped)
 
 No unresolved `{placeholder}` tokens may remain in any generated file.
 
